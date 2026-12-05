@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#284c3c" />
+  <meta name="description" content="How the Atelier Studio app handles information on your device and in its optional online features." />
+  <link rel="icon" type="image/png" sizes="64x64" href="atelier-favicon.png" />
+  <title>Privacy Policy · Atelier Studio</title>
+  <style>
+    :root {
+      --bg: #f7f4ec; --surface: #fffdf8; --text: #1f2a24; --muted: #55625a;
+      --accent: #284c3c; --rule: #ddd6c6;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141a17; --surface: #1b2420; --text: #e9ece6; --muted: #a9b5ad;
+        --accent: #9fd1b5; --rule: #2f3b35;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 17px/1.65 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      overflow-wrap: anywhere;
+    }
+    header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+    header { padding-top: 40px; }
+    .brand { font: 600 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    h1 { font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.15; margin: .35em 0 .3em; }
+    .meta { color: var(--muted); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 0 1.5rem; }
+    nav.toc { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 18px; margin: 0 0 2rem; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    nav.toc ol { margin: .4rem 0 0; padding-left: 1.3rem; columns: 2 16rem; column-gap: 2rem; }
+    nav.toc a { color: var(--accent); }
+    h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.4rem 0 .6rem; padding-top: .4rem; border-top: 1px solid var(--rule); }
+    h3 { font-size: 1.05rem; margin: 1.4rem 0 .3rem; }
+    p, li { max-width: 68ch; }
+    ul { padding-left: 1.3rem; }
+    li + li { margin-top: .35rem; }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    code { font: .9em/1.4 ui-monospace, Consolas, monospace; }
+    .summary { background: var(--surface); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 12px 18px; }
+    footer { color: var(--muted); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding-top: 2rem; padding-bottom: 48px; }
+    @media print { nav.toc { display: none; } body { background: #fff; color: #000; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Atelier Studio</div>
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      Effective date: 5 December 2026<br />
+      Applies to: the Atelier Studio application (including the Windows app distributed through the Microsoft Store) and its optional online features.
+    </p>
+  </header>
+
+  <main>
+    <div class="summary">
+      <p><strong>In short:</strong> Atelier's writing, notes, books, drawing, PDF and planning tools save your work in storage on your device. Some features are optional and online — accounts, AI help, sharing and collaboration, time capsules and support requests. When you use them, the information those features need is sent to our backend service (Supabase) and, for AI features, to Google's Gemini API. This policy explains what is sent, when, and the limits of what we can promise.</p>
+    </div>
+
+    <nav class="toc" aria-label="Contents">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#who">Who is responsible</a></li>
+        <li><a href="#device">Work stored on your device</a></li>
+        <li><a href="#account">Accounts and sign-in</a></li>
+        <li><a href="#ai">AI features</a></li>
+        <li><a href="#sharing">Sharing and collaboration</a></li>
+        <li><a href="#capsules">Time capsules</a></li>
+        <li><a href="#support">Support requests</a></li>
+        <li><a href="#tools">Reading tools, permissions and links</a></li>
+        <li><a href="#payments">Payments, advertising and analytics</a></li>
+        <li><a href="#providers">Service providers</a></li>
+        <li><a href="#controls">Your controls, backups and deletion</a></li>
+        <li><a href="#retention">Retention</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#children">Age and young users</a></li>
+        <li><a href="#rights">Your rights and requests</a></li>
+        <li><a href="#changes">Changes to this policy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="who">1. Who is responsible</h2>
+    <p>Atelier Studio is published under the name “SunRises”, which is not a company. The person responsible for the app and for this policy is Shimbhu Ram, an individual based in India. In this policy, “we” and “us” mean SunRises and Shimbhu Ram.</p>
+
+    <h2 id="device">2. Work stored on your device</h2>
+    <p>Atelier stores your work in the app's local storage on your device: browser or app storage such as <code>localStorage</code> and IndexedDB and, where available, the origin-private file system for larger files. This can include books, notebooks, notes, drawings, imported PDFs and media, voice and sketch captures, study material, tasks and plans, preferences, support drafts, and items in Recently Deleted. When you sign in, Atelier keeps a separate local workspace for each account on that device.</p>
+    <ul>
+      <li>Ordinary local saves are not uploaded to our servers. Content leaves your device only through the online features described below, or when you export or share it yourself.</li>
+      <li>Local workspaces do not move automatically between devices, browsers, or the web and Windows versions of the app. Signing in does not back up or sync your whole library.</li>
+      <li>Local storage is <strong>not</strong> encrypted by Atelier by default. App Lock limits access through the app's interface; it does not encrypt your workspace. The Private Vault encrypts only the items you choose to put in it, using AES-256-GCM with a key derived from your passphrase. Vault titles and some record details are stored outside the encrypted content.</li>
+      <li>Anyone with access to your device account or browser profile may be able to read unencrypted local data.</li>
+    </ul>
+
+    <h2 id="account">3. Accounts and sign-in</h2>
+    <p>You can use the local tools without an account. Online features need you to sign in, and they are only for people aged 18 or older. Before you can sign in, the app asks for your date of birth. The check happens on your device, and only the result (18 or older, or under 18) is saved on that device. Your date of birth is not stored or sent to us. This check relies on what you enter and is not identity verification.</p>
+    <p>Accounts are handled by Supabase Auth, which processes the details needed for the sign-in method you choose:</p>
+    <ul>
+      <li><strong>Email and password</strong>, plus an optional display name when you register, and email links or codes for confirmation, sign-in and password reset.</li>
+      <li><strong>Google sign-in</strong>, if enabled, in which case Google shares your basic account details (such as your email address) with Supabase Auth.</li>
+      <li><strong>Phone (SMS) sign-in</strong>, if enabled, which processes your phone number and one-time codes through an SMS provider.</li>
+      <li><strong>Optional authenticator-app multi-factor authentication</strong>.</li>
+    </ul>
+    <p>Currently only email and password sign-in is turned on. If we turn on Google or phone sign-in, the details above apply and we will update this policy.</p>
+    <p>To keep you signed in, the app stores session tokens and limited account details (your user ID, email address and, if used, your phone number) on your device. During private beta access may be limited to an allowlist of email addresses held on the server. Your account can also hold a short log of security events, such as MFA changes, session sign-outs and backup or encryption actions. This log records the event type, platform and a short summary, not your document content.</p>
+    <p><strong>Signing out</strong> removes the stored session from the app and asks the sign-in service to end that session. You can also sign out all sessions. Signing out does not delete your local workspace or your account, and it does not delete any data held online.</p>
+
+    <h2 id="ai">4. AI features</h2>
+    <p><strong>AI features are turned off in the version of Atelier distributed through the Microsoft Store.</strong> In versions where they are available, they are only for people aged 18 or older who have passed the age check described in section 3.</p>
+    <p>AI features run only when you choose an AI action while signed in and online. Examples include the AI Assistant, Notes-to-Learning study tools, AI suggestions for captures, and the PDF study panel (which asks for your consent per document first). Depending on the feature, a request can contain:</p>
+    <ul>
+      <li>your prompt and the earlier messages in that conversation;</li>
+      <li>text you selected, or the note, capture or PDF page text you chose to use;</li>
+      <li>images of pages or handwriting you submit to a feature that reads them.</li>
+    </ul>
+    <p>Requests go over HTTPS to our Supabase Edge Functions. The functions check your sign-in and usage limits and then forward the content to <strong>Google's Gemini API</strong>. The app does not upload your whole library for AI. Only the content of the request you trigger is sent.</p>
+    <ul>
+      <li><strong>Usage records.</strong> For each AI request we keep account-linked usage metadata (feature, size or token counts, time, and result) to enforce limits and control costs. Our functions are designed not to write your prompt or note content into these records. The current code removes an account's usage records older than 90 days whenever that account makes a new AI request.</li>
+      <li><strong>Google's processing.</strong> Google processes the content under its Gemini API terms. Google's documentation says its Interactions API stores interactions by default (for up to 55 days on paid tiers and 1 day on the free tier) unless storage is turned off for a request. Our study tools (Notes-to-Learning) turn this storage off. The AI Assistant chat currently does not. Google also logs prompts and responses for a limited time for abuse prevention, safety and legal reasons. We currently use Google's free (“unpaid”) Gemini tier. Under Google's terms for that tier, Google may use submitted content to improve its products, and human reviewers may read it.</li>
+      <li>AI output can be wrong. Do not submit passwords, government ID numbers, health or financial details, or other sensitive information to AI features.</li>
+    </ul>
+
+    <h2 id="sharing">5. Sharing and collaboration</h2>
+    <p>Documents stay local until you turn on sharing for a specific document. When you do, its content is uploaded to our Supabase backend so that the people you invite can read or edit it. Shared data can include the document title and text, its edit history and snapshots, media you add to it (kept in a private storage bucket), member roles, and invitations (which expire after 7 days). If you block someone or report abuse, that record is stored too.</p>
+    <p>People you share with can see the content and may keep their own copies. Stopping sharing or removing a person cannot erase copies they have already exported or saved.</p>
+
+    <h2 id="capsules">6. Time capsules</h2>
+    <p>If you seal an online time capsule, its content, unlock date and related details are stored on our Supabase backend and linked to your account until you open or delete it. Deleting a capsule in the app permanently removes it and its contents from the database.</p>
+
+    <h2 id="support">7. Support requests</h2>
+    <p>You can write a support request in the app. Drafts stay on your device. When you submit while signed in, the request is stored on our backend and linked to your account. A request contains its type, title, description, severity, workspace, platform and app version. If you tick the diagnostics option, it also includes technical details: platform, app version, performance mode, online status, screen size, language and time. Before sending, the app tries to remove email addresses, tokens and password-like text from the title and description. This filtering is not perfect, so please do not include private documents or credentials. Authorized Atelier administrators can read and reply to requests.</p>
+
+    <h2 id="tools">8. Reading tools, device permissions and links</h2>
+    <ul>
+      <li><strong>Dictionary:</strong> looking up a word sends that word to the Free Dictionary API (dictionaryapi.dev).</li>
+      <li><strong>Translate</strong> opens Google Translate with the selected text in the web address. <strong>Wiktionary</strong> and other external links open the linked website. Those sites' own privacy policies apply.</li>
+      <li><strong>Read Aloud</strong> uses your device's or browser's speech voices. Some system voices may use an online speech service provided by your device or browser maker.</li>
+      <li><strong>Microphone:</strong> voice capture asks for microphone access only when you press Record. It stops using the microphone when recording ends or the panel closes. Recordings are saved locally.</li>
+      <li><strong>Files, clipboard and notifications</strong> are used only when you take an action (such as importing, exporting, copying or pasting) or set reminders. Reminders are scheduled on your device.</li>
+      <li>Photographs and fonts used by the app are packaged with it. They are not loaded from third-party sites.</li>
+    </ul>
+
+    <h2 id="payments">9. Payments, advertising and analytics</h2>
+    <ul>
+      <li><strong>Payments:</strong> purchases, subscriptions, paid AI credits and other paid features are currently turned off. The app contains code for a future integration with the payment provider Razorpay, but it is disabled. If we turn on payments, we will update this policy first.</li>
+      <li><strong>Advertising:</strong> Atelier shows no advertisements and contains no advertising SDKs.</li>
+      <li><strong>Analytics:</strong> we found no third-party analytics or tracking SDK in the app, and the current version contains no code that sends product-usage analytics to our servers. The settings screens include optional analytics and diagnostics switches. If we start collecting product analytics, we will describe it here and respect your choice first.</li>
+      <li>Like any internet service, our hosting and backend providers may record technical request data (such as IP address, time and requested address) in their logs.</li>
+    </ul>
+
+    <h2 id="providers">10. Service providers</h2>
+    <p>We use these providers to run the optional online features:</p>
+    <ul>
+      <li><strong>Supabase</strong> — accounts and authentication, database, file storage, realtime collaboration and Edge Functions. Data is stored in the data-centre region chosen for our Supabase project, which may be outside India. Supabase also sends sign-in and account emails.</li>
+      <li><strong>Google (Gemini API)</strong> — AI processing, as described in section 4. Google is also the sign-in provider if you choose Google sign-in.</li>
+      <li><strong>GitHub Pages</strong> — hosts this privacy policy page. GitHub may record technical data, such as your IP address, when you open it.</li>
+    </ul>
+    <p>These providers may process your data outside India and outside your own country, including in the United States. We do not sell your personal information.</p>
+
+    <h2 id="controls">11. Your controls, backups and deletion</h2>
+    <ul>
+      <li>You can edit, export and delete your local work in the app. Moving an item to Recently Deleted is not permanent. Permanently deleting a book also tries to remove its stored media, but the app may report that some media could not be cleaned up.</li>
+      <li><strong>Backups:</strong> <code>.atelierbackup</code> files include the app's main local data stores. They may <strong>not</strong> include every attachment, file, Private Vault item or feature-specific store. Keep your original files and test a restore before relying on a backup. Backup files can contain private content, so store and share them carefully.</li>
+      <li>Clearing your browser or app data, or uninstalling the app, can permanently remove local work that has not been backed up.</li>
+      <li>Deleting local data does not delete data held online (account, shared documents, capsules, support requests, usage records), and it cannot delete copies held by other people or providers.</li>
+      <li>The app does not yet offer self-service account deletion. To delete your account and online data, email us from the email address on your account (see section 17). We will delete your account and the online data linked to it within 30 days. Support requests you sent are kept for up to 1 year, without the link to your account, and then deleted.</li>
+    </ul>
+
+    <h2 id="retention">12. Retention</h2>
+    <p>Local data stays on your device until you change or delete it, clear app or browser data, or uninstall the app. Online data stays until you delete it in the app (where the app supports that) or your account is deleted. In the database design, deleting an account deletes the records linked to it, except support requests, which remain without the account link. The AI usage records and Google retention described in section 4 also apply.</p>
+    <p>Account details, shared documents, time capsules and security events are kept until you delete them or your account is deleted. Support requests are kept for up to 1 year. AI usage records are removed as described in section 4, and in any case when your account is deleted. Our providers keep their own technical logs and backups for the periods they set.</p>
+
+    <h2 id="security">13. Security</h2>
+    <p>Online features use HTTPS. The backend uses access rules so that each account can reach only its own records, or the shared documents it was invited to, and shared media is stored in a private storage bucket. Administrator tools need a separate administrator role. No system is perfectly secure, and we cannot guarantee that information will never be accessed without authorization. If a security incident affects your personal information, we will tell affected users by email to their account address and with a notice in the app.</p>
+
+    <h2 id="children">14. Age and young users</h2>
+    <p>People of all ages can use Atelier's local tools, which do not send personal information to us. Online features (accounts, AI, sharing, time capsules and support requests) are only for people aged 18 or older. The app asks for a date of birth before allowing them, and a device that answers “under 18” keeps those features turned off. We do not knowingly collect personal information through online features from anyone under 18. Because the age check relies on what people enter, it cannot guarantee that no one under 18 uses online features.</p>
+    <p>The AI features use Google's Gemini API, whose terms require users to be 18 or older. AI features are turned off in the Microsoft Store version. We do not claim compliance with any children's privacy law. If you believe someone under 18 has given us personal information, contact us using the details in section 17.</p>
+
+    <h2 id="rights">15. Your rights and requests</h2>
+    <p>Depending on where you live, you may have rights to access, correct, delete or export your personal information, or to object to or restrict its use. These include rights under India's Digital Personal Data Protection Act, 2023, and the laws of the country where you live. To make a request, email us from the email address on your account (see section 17) so we can confirm it is you. We will reply within 30 days.</p>
+
+    <h2 id="changes">16. Changes to this policy</h2>
+    <p>We will update this policy before turning on new data uses, such as payments or analytics, and change the effective date above. We will tell you about important changes with a notice in the app.</p>
+
+    <h2 id="contact">17. Contact</h2>
+    <p>For privacy questions or requests, email <a href="mailto:dineshsaa93@gmail.com">dineshsaa93@gmail.com</a>.</p>
+  </main>
+
+  <footer>
+    <p>Atelier Studio · Privacy Policy · <a href="https://apps.microsoft.com/detail/9PJJZBGHLT5Q">Atelier Studio in the Microsoft Store</a></p>
+  </footer>
+</body>
+</html>
