@@ -43,6 +43,8 @@
     a { color: var(--accent); text-underline-offset: 2px; }
     code { font: .9em/1.4 ui-monospace, Consolas, monospace; }
     .summary { background: var(--surface); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 12px 18px; }
+    .draft { background: #8a1c1c; color: #fff; padding: 12px 16px; font: 600 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; }
+    .owner { background: #fff1c2; color: #5a4300; padding: 1px 5px; border-radius: 4px; font: 600 .88em/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
     footer { color: var(--muted); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding-top: 2rem; padding-bottom: 48px; }
     @media print { nav.toc { display: none; } body { background: #fff; color: #000; } }
   </style>
@@ -52,7 +54,7 @@
     <div class="brand">Atelier Studio</div>
     <h1>Privacy Policy</h1>
     <p class="meta">
-      Effective date: 5 December 2026<br />
+      Effective date: 8 December 2026<br />
       Applies to: the Atelier Studio application (including the Windows app distributed through the Microsoft Store) and its optional online features.
     </p>
   </header>
@@ -147,7 +149,7 @@
 
     <h2 id="payments">9. Payments, advertising and analytics</h2>
     <ul>
-      <li><strong>Payments:</strong> purchases, subscriptions, paid AI credits and other paid features are currently turned off. The app contains code for a future integration with the payment provider Razorpay, but it is disabled. If we turn on payments, we will update this policy first.</li>
+      <li><strong>Payments:</strong> some versions of Atelier sell template and design packs (see our <a href="pricing.html">Pricing</a> page). The Microsoft Store version does not sell anything. Payments are processed by Razorpay. When you pay, Razorpay collects the payment details you enter, such as your mobile number and card, UPI or bank details, under its own privacy policy. We never receive or store your full card number, UPI PIN or bank login. We receive and keep the order details, linked to your account: what you bought, the amount, the payment status, the Razorpay order and payment IDs, and the time. We use them to deliver your purchase, handle refunds and keep accounting records, and we keep them for as long as those purposes and the law require.</li>
       <li><strong>Advertising:</strong> Atelier shows no advertisements and contains no advertising SDKs.</li>
       <li><strong>Analytics:</strong> we found no third-party analytics or tracking SDK in the app, and the current version contains no code that sends product-usage analytics to our servers. The settings screens include optional analytics and diagnostics switches. If we start collecting product analytics, we will describe it here and respect your choice first.</li>
       <li>Like any internet service, our hosting and backend providers may record technical request data (such as IP address, time and requested address) in their logs.</li>
@@ -158,6 +160,7 @@
     <ul>
       <li><strong>Supabase</strong> — accounts and authentication, database, file storage, realtime collaboration and Edge Functions. Data is stored in the data-centre region chosen for our Supabase project, which may be outside India. Supabase also sends sign-in and account emails.</li>
       <li><strong>Google (Gemini API)</strong> — AI processing, as described in section 4. Google is also the sign-in provider if you choose Google sign-in.</li>
+      <li><strong>Razorpay</strong> — payment processing for purchases, as described in section 9.</li>
       <li><strong>GitHub Pages</strong> — hosts this privacy policy page. GitHub may record technical data, such as your IP address, when you open it.</li>
     </ul>
     <p>These providers may process your data outside India and outside your own country, including in the United States. We do not sell your personal information.</p>
@@ -193,7 +196,7 @@
   </main>
 
   <footer>
-    <p>Atelier Studio · Privacy Policy · <a href="https://apps.microsoft.com/detail/9PJJZBGHLT5Q">Atelier Studio in the Microsoft Store</a></p>
+    <p>Atelier Studio · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Cancellation &amp; Refunds</a> · <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a></p>
   </footer>
 </body>
 </html>
