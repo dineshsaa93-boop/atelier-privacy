@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#284c3c" />
+  <title>Pay for your Atelier pack · Atelier Studio</title>
+  <style>
+    :root { --bg: #f7f4ec; --surface: #fffdf8; --text: #1f2a24; --muted: #55625a; --accent: #284c3c; --rule: #ddd6c6; --ok: #1f6b45; --bad: #8a1c1c; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #141a17; --surface: #1b2420; --text: #e9ece6; --muted: #a9b5ad; --accent: #9fd1b5; --rule: #2f3b35; --ok: #8fd6ad; --bad: #f0a0a0; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(30rem, calc(100% - 32px)); background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 28px 24px; }
+    .brand { font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    h1 { font: 600 1.6rem/1.25 Georgia, "Palatino Linotype", serif; margin: .3em 0 .5em; }
+    p { margin: .6em 0; }
+    .muted { color: var(--muted); font-size: 15px; }
+    .ok { color: var(--ok); font-weight: 600; }
+    .bad { color: var(--bad); font-weight: 600; }
+    button { font: 600 16px/1 system-ui, sans-serif; background: var(--accent); color: var(--surface); border: 0; border-radius: 10px; padding: 14px 18px; width: 100%; cursor: pointer; margin-top: 12px; }
+    button[hidden] { display: none; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">Atelier Studio</div>
+    <h1>Pay for your pack</h1>
+    <p id="status" role="status">Opening secure Razorpay checkout…</p>
+    <button id="pay" type="button" hidden>Open Razorpay checkout</button>
+    <p class="muted">Payments are processed by Razorpay. The pack is added to the Atelier account that placed this order. See our <a href="refund.html">refund policy</a>, <a href="terms.html">terms</a> and <a href="./">privacy policy</a>.</p>
+  </main>
+  <script>
+    // Opened by the Atelier app with #order=<Razorpay order id>&key=<Razorpay key id>.
+    // Only identifiers travel in the link (never in a request to this site); the
+    // amount comes from Razorpay's own order, so it cannot be changed here.
+    (function () {
+      var SUPABASE_URL = 'https://rhrdydgjdbsvopsavndr.supabase.co'
+      var SUPABASE_ANON_KEY = 'sb_publishable_YcD2uyGibWTyAGAngdzhRw_YsqaBVx7'
+      var status = document.getElementById('status')
+      var payButton = document.getElementById('pay')
+      var params = new URLSearchParams(location.hash.slice(1))
+      var orderId = params.get('order') || ''
+      var keyId = params.get('key') || ''
+
+      function show(text, cls) { status.textContent = text; status.className = cls || '' }
+
+      if (!/^order_[A-Za-z0-9]{6,40}$/.test(orderId) || !/^rzp_(live|test)_[A-Za-z0-9]{6,40}$/.test(keyId)) {
+        show('This payment link is not valid. Please start the purchase again from the Atelier app.', 'bad')
+        return
+      }
+
+      function confirmPayment(response) {
+        show('Payment received. Confirming it with Atelier…')
+        fetch(SUPABASE_URL + '/functions/v1/verify-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY },
+          body: JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+          }),
+        })
+          .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data } }) })
+          .then(function (r) {
+            if (r.ok && r.data && r.data.verified) {
+              show('Payment successful. Go back to the Atelier app: your pack appears there in a few seconds. You can close this tab.', 'ok')
+            } else {
+              show('Your payment went through, but we could not confirm it just now. Do not pay again: the pack is added automatically within a few minutes. Payment ID: ' + response.razorpay_payment_id, 'bad')
+            }
+          })
+          .catch(function () {
+            show('Your payment went through, but we could not confirm it just now. Do not pay again: the pack is added automatically within a few minutes. Payment ID: ' + response.razorpay_payment_id, 'bad')
+          })
+      }
+
+      function openCheckout() {
+        if (!window.Razorpay) { show('Razorpay checkout did not load. Check your internet connection and reload this page.', 'bad'); return }
+        payButton.hidden = true
+        var rzp = new window.Razorpay({
+          key: keyId,
+          order_id: orderId,
+          name: 'Atelier',
+          description: 'Atelier pack',
+          theme: { color: '#284c3c' },
+          handler: confirmPayment,
+          modal: {
+            ondismiss: function () {
+              show('Checkout closed. No payment was made. You can open it again, or close this tab and go back to Atelier.')
+              payButton.hidden = false
+            },
+          },
+        })
+        rzp.on('payment.failed', function () {
+          show('The payment did not go through. If money left your account, your bank returns it automatically. You can try again.', 'bad')
+        })
+        rzp.open()
+      }
+
+      payButton.addEventListener('click', openCheckout)
+      var script = document.createElement('script')
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js'
+      script.onload = function () { show('Complete the payment in the Razorpay window.'); payButton.hidden = false; openCheckout() }
+      script.onerror = function () { show('Razorpay checkout did not load. Check your internet connection and reload this page.', 'bad') }
+      document.head.appendChild(script)
+    })()
+  </script>
+</body>
+</html>
