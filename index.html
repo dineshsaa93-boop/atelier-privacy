@@ -54,7 +54,7 @@
     <div class="brand">Atelier Studio</div>
     <h1>Privacy Policy</h1>
     <p class="meta">
-      Effective date: 8 December 2026<br />
+      Effective date: 9 December 2026<br />
       Applies to: the Atelier Studio application (including the Windows app distributed through the Microsoft Store) and its optional online features.
     </p>
   </header>
@@ -108,8 +108,9 @@
       <li><strong>Phone (SMS) sign-in</strong>, if enabled, which processes your phone number and one-time codes through an SMS provider.</li>
       <li><strong>Optional authenticator-app multi-factor authentication</strong>.</li>
     </ul>
-    <p>Currently only email and password sign-in is turned on. If we turn on Google or phone sign-in, the details above apply and we will update this policy.</p>
+    <p>Currently email and password sign-in and Google sign-in are turned on. With Google sign-in, Google shares your name, email address and profile picture with Supabase Auth; we do not receive your Google password. If we turn on phone sign-in, the details above apply and we will update this policy.</p>
     <p>To keep you signed in, the app stores session tokens and limited account details (your user ID, email address and, if used, your phone number) on your device. During private beta access may be limited to an allowlist of email addresses held on the server. Your account can also hold a short log of security events, such as MFA changes, session sign-outs and backup or encryption actions. This log records the event type, platform and a short summary, not your document content.</p>
+    <p>When you create an account, the app asks you to agree to our Terms of Use and this Privacy Policy. We keep a record linked to your account of which versions you agreed to, the sign-in method and app platform you used, and the time, so that we can show what you agreed to.</p>
     <p><strong>Signing out</strong> removes the stored session from the app and asks the sign-in service to end that session. You can also sign out all sessions. Signing out does not delete your local workspace or your account, and it does not delete any data held online.</p>
 
     <h2 id="ai">4. AI features</h2>
@@ -158,8 +159,9 @@
     <h2 id="providers">10. Service providers</h2>
     <p>We use these providers to run the optional online features:</p>
     <ul>
-      <li><strong>Supabase</strong> — accounts and authentication, database, file storage, realtime collaboration and Edge Functions. Data is stored in the data-centre region chosen for our Supabase project, which may be outside India. Supabase also sends sign-in and account emails.</li>
+      <li><strong>Supabase</strong> — accounts and authentication, database, file storage, realtime collaboration and Edge Functions. Data is stored in the data-centre region chosen for our Supabase project, which may be outside India.</li>
       <li><strong>Google (Gemini API)</strong> — AI processing, as described in section 4. Google is also the sign-in provider if you choose Google sign-in.</li>
+      <li><strong>Google (Gmail)</strong> — sends our sign-in and account emails, such as email confirmation and password reset messages, from our Gmail address. Google therefore processes your email address and the content of those emails.</li>
       <li><strong>Razorpay</strong> — payment processing for purchases, as described in section 9.</li>
       <li><strong>GitHub Pages</strong> — hosts this privacy policy page. GitHub may record technical data, such as your IP address, when you open it.</li>
     </ul>
@@ -171,12 +173,12 @@
       <li><strong>Backups:</strong> <code>.atelierbackup</code> files include the app's main local data stores. They may <strong>not</strong> include every attachment, file, Private Vault item or feature-specific store. Keep your original files and test a restore before relying on a backup. Backup files can contain private content, so store and share them carefully.</li>
       <li>Clearing your browser or app data, or uninstalling the app, can permanently remove local work that has not been backed up.</li>
       <li>Deleting local data does not delete data held online (account, shared documents, capsules, support requests, usage records), and it cannot delete copies held by other people or providers.</li>
-      <li>The app does not yet offer self-service account deletion. To delete your account and online data, email us from the email address on your account (see section 17). We will delete your account and the online data linked to it within 30 days. Support requests you sent are kept for up to 1 year, without the link to your account, and then deleted.</li>
+      <li>You can delete your account yourself in the app: Settings, then Security &amp; Privacy, then <strong>Delete my account</strong>. This deletes your account and the online data linked to it straight away, including files stored online. Cancel any paid subscription first. You can also ask us by email from the email address on your account (see section 17), and we will do it within 30 days. Work saved only on your device is not affected; you can delete it in the app. Support requests you sent are kept for up to 1 year, without the link to your account, and then deleted.</li>
     </ul>
 
     <h2 id="retention">12. Retention</h2>
-    <p>Local data stays on your device until you change or delete it, clear app or browser data, or uninstall the app. Online data stays until you delete it in the app (where the app supports that) or your account is deleted. In the database design, deleting an account deletes the records linked to it, except support requests, which remain without the account link. The AI usage records and Google retention described in section 4 also apply.</p>
-    <p>Account details, shared documents, time capsules and security events are kept until you delete them or your account is deleted. Support requests are kept for up to 1 year. AI usage records are removed as described in section 4, and in any case when your account is deleted. Our providers keep their own technical logs and backups for the periods they set.</p>
+    <p>Local data stays on your device until you change or delete it, clear app or browser data, or uninstall the app. Online data stays until you delete it in the app (where the app supports that) or your account is deleted. In the database design, deleting an account deletes the records linked to it, except support requests, which remain without the account link, and paid order records. When an account is deleted, we keep a copy of its paid (live) order records without any link to the account, your name or your email address, because tax and accounting law requires us to keep them, and we keep a note that the account was deleted and when. The AI usage records and Google retention described in section 4 also apply.</p>
+    <p>Account details, shared documents, time capsules and security events are kept until you delete them or your account is deleted. Support requests are kept for up to 1 year. Paid order records are kept for 8 years, as Indian tax and accounting law requires. AI usage records are removed as described in section 4, and in any case when your account is deleted. Our providers keep their own technical logs and backups for the periods they set.</p>
 
     <h2 id="security">13. Security</h2>
     <p>Online features use HTTPS. The backend uses access rules so that each account can reach only its own records, or the shared documents it was invited to, and shared media is stored in a private storage bucket. Administrator tools need a separate administrator role. No system is perfectly secure, and we cannot guarantee that information will never be accessed without authorization. If a security incident affects your personal information, we will tell affected users by email to their account address and with a notice in the app.</p>
