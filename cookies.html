@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#284c3c" />
+  <title>Cookie &amp; Local Storage Policy · Atelier Studio</title>
+  <meta name="description" content="Understand how Atelier Studio uses essential offline browser storage and how optional cookies, YouTube embeds, and analytics require your explicit consent." />
+  <link rel="canonical" href="https://dineshsaa93-boop.github.io/atelier-privacy/cookies.html" />
+  <meta property="og:site_name" content="Atelier Studio" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dineshsaa93-boop.github.io/atelier-privacy/cookies.html" />
+  <meta property="og:title" content="Cookie &amp; Local Storage Policy · Atelier Studio" />
+  <meta property="og:description" content="Essential offline storage vs. opt-in third-party cookies and embeds in Atelier Studio." />
+  <meta name="twitter:title" content="Cookie &amp; Local Storage Policy · Atelier Studio" />
+  <meta name="twitter:description" content="How Atelier Studio handles local storage and opt-in cookies." />
+  <link rel="icon" type="image/png" sizes="64x64" href="atelier-favicon.png" />
+  <style>
+    :root { --bg: #f7f4ec; --surface: #fffdf8; --text: #1f2a24; --muted: #55625a; --accent: #284c3c; --rule: #ddd6c6; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #141a17; --surface: #1b2420; --text: #e9ece6; --muted: #a9b5ad; --accent: #9fd1b5; --rule: #2f3b35; } }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 Georgia, "Iowan Old Style", "Palatino Linotype", serif; overflow-wrap: anywhere; }
+    header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+    header { padding-top: 40px; }
+    .brand { font: 600 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    h1 { font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.15; margin: .35em 0 .3em; }
+    .meta { color: var(--muted); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 0 1.5rem; }
+    h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.4rem 0 .6rem; padding-top: .4rem; border-top: 1px solid var(--rule); }
+    p, li { max-width: 68ch; }
+    ul { padding-left: 1.3rem; }
+    li + li { margin-top: .35rem; }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    code { font: .9em/1.4 ui-monospace, Consolas, monospace; }
+    table { width: 100%; border-collapse: collapse; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; margin: .6rem 0 1rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .summary { background: var(--surface); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 12px 18px; }
+    footer { color: var(--muted); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding-top: 2rem; padding-bottom: 48px; }
+    @media print { body { background: #fff; color: #000; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Atelier Studio</div>
+    <h1>Cookie &amp; Local Storage Policy</h1>
+    <p class="meta">Effective date: 25 December 2026</p>
+  </header>
+
+  <main>
+    <div class="summary"><p><strong>In short:</strong> Atelier Studio does not use third-party advertising networks or cross-site tracking cookies. The app uses essential browser and device storage (<code>localStorage</code>, <code>sessionStorage</code>, IndexedDB, OPFS, and offline Cache Storage) so your books, notes, preferences, and optional sign-in work reliably. Optional third-party services such as Razorpay Checkout or Google Sign-In may set their own strictly necessary cookies when you use them.</p></div>
+
+    <h2 id="who">1. Who we are</h2>
+    <p>Atelier Studio is published under the name “SunRises”, which is not a company. The person responsible for the app and for this policy is Shimbhu Ram, an individual based in India (“we”, “us”). This policy supplements our <a href="privacy.html">Privacy Policy</a>.</p>
+
+    <h2 id="no-tracking">2. No advertising or cross-site tracking cookies</h2>
+    <p>Atelier Studio does not load third-party ad networks, social tracking pixels, or cross-site behavioral analytics scripts. We do not sell personal data or profile users for advertising.</p>
+
+    <h2 id="essential-storage">3. Essential device and browser storage</h2>
+    <p>Because Atelier is a local-first workspace, the app stores necessary state on your device:</p>
+    <table>
+      <thead>
+        <tr><th>Storage Mechanism</th><th>Purpose</th><th>Lifetime</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>localStorage</code></td><td>Account-scoped workspaces, app preferences, AI conversations, AI settings, AI request history, Tutor sessions and learning context, wrong-answer reports, App Lock verifier hash, optional offline session state, and pending legal consent records.</td><td>Until you clear site/app data or uninstall. Signing out or deleting your account removes the session/consent keys. Deleting your account in the app also removes that account's AI and Tutor keys from that device. Signing out does not, and neither removes the rest of the account-scoped local workspace. After a deletion, that device keeps the deleted account's internal ID and the deletion time, so the work left there can be opened again from Settings.</td></tr>
+        <tr><td><code>sessionStorage</code></td><td>Temporary OAuth PKCE verifier during web sign-in and password-recovery tab state.</td><td>Cleared when the sign-in completes, when you sign out, or when the browser tab closes.</td></tr>
+        <tr><td><code>IndexedDB</code> &amp; <code>OPFS</code></td><td>Books, pages, PDFs, drawings, audio/image attachments, and Private Vault encrypted entries.</td><td>Until you delete items, clear browser/app storage, or uninstall.</td></tr>
+        <tr><td>Service Worker Cache</td><td>Static app files and fonts so Atelier opens and works offline.</td><td>Updated automatically when a new app version is published.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="third-party">4. Cookies from optional online services</h2>
+    <p>When you choose to use optional online features, the external providers involved may set strictly necessary cookies on their own domains:</p>
+    <ul>
+      <li><strong>Razorpay Checkout:</strong> When you open checkout to purchase a digital pack, Razorpay may set cookies required for payment processing, 3-D Secure authentication, and fraud prevention.</li>
+      <li><strong>Google Sign-In / Supabase Auth:</strong> When you sign in with Google or follow an authentication redirect, Google or Supabase may set temporary session cookies on their own domains to complete authentication.</li>
+      <li><strong>YouTube Embedded Player (YouTube Study Workspace):</strong> Only when you paste a YouTube lecture URL and accept optional third-party embeds in our cookie banner, Atelier loads YouTube’s privacy-enhanced player (<code>youtube-nocookie.com</code>), which may set cookies on Google/YouTube domains when you play a video.</li>
+    </ul>
+    <p>If you use Atelier locally without signing in or purchasing packs, none of these third-party checkout or OAuth flows are triggered.</p>
+
+    <h2 id="controls">5. Managing or clearing storage</h2>
+    <ul>
+      <li>You can clear cookies and browser storage at any time through your browser or operating-system app settings.</li>
+      <li><strong>Important:</strong> Clearing <code>localStorage</code>, IndexedDB, or OPFS removes local books and notes that have not been backed up. Export a backup from Settings → Security &amp; Privacy before clearing site data.</li>
+    </ul>
+
+    <h2 id="contact">6. Contact</h2>
+    <p>Questions about cookies or local storage: <a href="mailto:dineshsaa93@gmail.com">dineshsaa93@gmail.com</a>. See also our <a href="contact.html">Contact</a> page.</p>
+  </main>
+
+  <footer>
+    <p><strong>Atelier Studio</strong> · Operated by <strong>SunRises (Shimbhu Ram, Individual Publisher)</strong> · Nagaur district, Rajasthan – 341503, India · Email: <a href="mailto:dineshsaa93@gmail.com">dineshsaa93@gmail.com</a> · Phone: <a href="tel:+916376716506">+91-6376716506</a> (Mon–Sat, 10:00–18:00 IST) · GST Status: Not registered under GST (no GST charged).</p>
+    <p><a href="about.html">About Us</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Cancellation &amp; Refunds</a> · <a href="cookies.html">Cookies &amp; Storage</a> · <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact &amp; Grievance Officer</a></p>
+  </footer>
+</body>
+</html>
